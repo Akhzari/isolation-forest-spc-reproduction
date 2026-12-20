@@ -1,0 +1,10 @@
+# Tested with Python 3.14.8 on Windows 11 (CPU only). Older Python 3.10+ with
+# the minimum versions below should also work.
+numpy>=1.26        # tested 2.5.5
+scipy>=1.11        # tested 1.18.1  (stats.tukey_hsd needs >= 1.8)
+pandas>=2.0        # tested 3.1.2
+scikit-learn>=1.3  # tested 1.10.0
+matplotlib>=3.7    # tested 3.11.2
+seaborn>=0.13      # tested 0.13.2
+# only needed to open / re-execute the notebook
+jupyter

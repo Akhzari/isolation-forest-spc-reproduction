@@ -1,0 +1,51 @@
+[12:54:17] Self-test of building blocks
+  [PASS] c(n) formula
+  [PASS] anomaly score s(x,n)
+  [PASS] sklearn score in (0,1)
+  [PASS] confusion-matrix metrics
+  [PASS] run length / censoring
+  [PASS] Hotelling T^2
+  [PASS] mean shift
+  [PASS] 3-way ANOVA
+[12:54:17] Stage 1/4: synthetic data
+[12:54:18] Synthetic data: 30 (dist, rep) blocks written, 90 Phase II scenarios in scenario_metadata.csv
+[12:54:21] Data validation done -> results/data_validation.csv
+distribution  theory_mean  empirical_mean  theory_sd  empirical_sd  ks_pvalue  realised_shift_1sigma  realised_shift_2sigma  realised_shift_3sigma  labels_ok
+   lognormal        1.133           1.131      0.604         0.599      0.243                  1.005                  2.005                  3.005       True
+       gamma        2.000           1.999      1.414         1.418      0.093                  0.990                  1.990                  2.990       True
+           t        0.000          -0.004      1.732         1.700      0.750                  0.993                  1.993                  2.993       True
+[12:54:21] Stage 2/4: baseline experiment (18 scenarios x reps)
+[12:54:24]   baseline: lognormal done
+[12:54:27]   baseline: gamma done
+[12:54:30]   baseline: t done
+
+Comparison with Table 1 of the paper (overall means):
+   metric  paper_iForest  ours_iForest  diff_iForest  paper_T2  ours_T2  diff_T2
+ accuracy         0.8942        0.9456        0.0514    0.8642   0.8931   0.0289
+precision         0.9088        0.9437        0.0349    0.8464   0.6806  -0.1658
+   recall         0.4790        0.6944        0.2154    0.3288   0.3969   0.0681
+       f1         0.5504        0.7218        0.1714    0.3834   0.4368   0.0534
+  roc_auc         0.9034        0.9618        0.0584    0.8908   0.9318   0.0410
+   pr_auc         0.7880        0.8838        0.0958    0.7349   0.7584   0.0235
+     ARL1        10.3769        4.6056       -5.7713   17.9133  22.9444   5.0311
+[12:54:30] Stage 3/4: extension - parameter sensitivity
+[12:55:04]   extension E1 (n_estimators) done
+[12:55:26]   extension E2 (max_samples) done
+[12:57:01]   extension E3 (seed stability) done
+
+Run time summary:
+   parameter  level  fit_seconds_mean  fit_seconds_std  score_seconds_mean  score_seconds_std  total_seconds_mean  total_seconds_std  spearman_rho_vs_level
+n_estimators     10           0.00881          0.00046             0.01573            0.00071             0.02454            0.00114                0.98603
+n_estimators     25           0.02069          0.00102             0.01934            0.00112             0.04002            0.00197                0.98603
+n_estimators     50           0.04038          0.00172             0.02543            0.00128             0.06581            0.00274                0.98603
+n_estimators    100           0.07954          0.00316             0.03733            0.00119             0.11688            0.00403                0.98603
+n_estimators    200           0.15883          0.00525             0.06119            0.00296             0.22002            0.00764                0.98603
+n_estimators    500           0.39742          0.01032             0.13469            0.00578             0.53211            0.01365                0.98603
+ max_samples     16           0.07489          0.00395             0.03248            0.00153             0.10737            0.00496                0.80047
+ max_samples     32           0.07510          0.00249             0.03357            0.00152             0.10867            0.00363                0.80047
+ max_samples     64           0.07564          0.00328             0.03491            0.00156             0.11055            0.00439                0.80047
+ max_samples    128           0.07738          0.00216             0.03591            0.00113             0.11329            0.00294                0.80047
+ max_samples    256           0.07917          0.00292             0.03702            0.00167             0.11619            0.00401                0.80047
+ max_samples    500           0.08241          0.01136             0.03910            0.00219             0.12152            0.01191                0.80047
+[12:57:01] Stage 4/4: figures and files
+[12:57:06] Finished in 168.7 s. Outputs in D:\Reza articles\IsolationForest_Project
